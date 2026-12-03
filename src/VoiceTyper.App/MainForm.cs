@@ -24,7 +24,7 @@ internal sealed class MainForm : Form
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        Icon = TrayIcons.Circle(Color.SeaGreen);
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); // the app icon embedded in the exe
 
         var background = IsLightTheme() ? Color.FromArgb(0xF6, 0xF7, 0xF9) : Color.FromArgb(0x17, 0x18, 0x1B);
         BackColor = background;

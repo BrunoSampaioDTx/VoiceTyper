@@ -103,3 +103,4 @@ the raw transcript is pasted. Each cleanup adds about 2-4 s.
 
 MIT, see [LICENSE](LICENSE). Third-party components keep their own licenses: transcribe.cpp (MIT),
 NAudio (MIT), Parakeet models (CC-BY-4.0), Whisper models (MIT).
+App icon based on "speech" by Edward Boatman from the Noun Project (public domain).

@@ -26,6 +26,8 @@
     <!-- WebView2 also ships a WPF control referencing WindowsBase 5.0; only the WinForms control is used. -->
     <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
     <AssemblyName>VoiceTyper</AssemblyName>
+    <!-- "speech" by Edward Boatman, Noun Project (public domain), recolored on the app's green. -->
+    <ApplicationIcon>Assets\voicetyper.ico</ApplicationIcon>
   </PropertyGroup>
 
 </Project>
