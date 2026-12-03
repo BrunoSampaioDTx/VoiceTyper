@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VoiceTyper.Core\VoiceTyper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.16.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <!-- transcribe.cpp native runtime (Vulkan + CPU), fetched from its GitHub release on first build. -->
+  <PropertyGroup>
+    <TranscribeCppVersion>0.5.2</TranscribeCppVersion>
+    <TranscribeCppArchive>transcribe-native-$(TranscribeCppVersion)-windows-x86_64-cpu-vulkan.tar.gz</TranscribeCppArchive>
+    <TranscribeCppDir>$(MSBuildThisFileDirectory)obj\native\$(TranscribeCppVersion)\</TranscribeCppDir>
+    <TranscribeCppBinDir>$(TranscribeCppDir)transcribe-native-windows-x86_64-cpu-vulkan\</TranscribeCppBinDir>
+  </PropertyGroup>
+
+  <Target Name="FetchTranscribeCpp" Condition="!Exists('$(TranscribeCppBinDir)transcribe.dll')">
+    <DownloadFile SourceUrl="https://github.com/handy-computer/transcribe.cpp/releases/download/v$(TranscribeCppVersion)/$(TranscribeCppArchive)" DestinationFolder="$(TranscribeCppDir)" />
+    <Exec Command="tar -xzf &quot;$(TranscribeCppArchive)&quot;" WorkingDirectory="$(TranscribeCppDir)" />
+  </Target>
+
+  <Target Name="IncludeTranscribeCpp" DependsOnTargets="FetchTranscribeCpp" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <_TranscribeCppDll Include="$(TranscribeCppBinDir)*.dll" />
+      <None Include="@(_TranscribeCppDll)" Link="%(_TranscribeCppDll.Filename)%(_TranscribeCppDll.Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

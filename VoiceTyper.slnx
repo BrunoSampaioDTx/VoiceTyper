@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VoiceTyper.App/VoiceTyper.App.csproj" />
+    <Project Path="src/VoiceTyper.Core/VoiceTyper.Core.csproj" />
+    <Project Path="src/VoiceTyper.Infrastructure/VoiceTyper.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VoiceTyper.Tests/VoiceTyper.Tests.csproj" />
+  </Folder>
+</Solution>
